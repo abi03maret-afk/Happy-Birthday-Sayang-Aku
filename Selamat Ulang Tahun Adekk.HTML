@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Fairuz Ferta Rensya!</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #ffdde1, #ee9ca7);
+            color: #333;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            max-width: 90%;
+            width: 400px;
+            animation: fadeIn 2s ease-in-out;
+            z-index: 10;
+        }
+        h1 {
+            color: #e84393;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #555;
+        }
+        .signature {
+            margin-top: 20px;
+            font-weight: bold;
+            font-style: italic;
+            color: #e84393;
+        }
+        /* Style Tombol Rahasia */
+        .btn {
+            background-color: #e84393;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background-color: #d63031;
+        }
+        /* Style Pesan Rahasia */
+        .pesan-rahasia {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #ffe6ea;
+            border-radius: 10px;
+            color: #d63031;
+            font-weight: bold;
+            animation: fadeIn 1s ease-in-out;
+        }
+        /* Animasi Kotak Utama */
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        /* Animasi Hujan Hati */
+        .heart {
+            position: absolute;
+            top: -10vh;
+            font-size: 24px;
+            color: #e84393;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Jangan lupa ganti lagu-kesukaan.mp3 dengan nama file lagumu -->
+    <audio id="bgm" loop>
+        <source src="lagu-kesukaan.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <h1>Selamat Ulang Tahun,<br>Fairuz Ferta Rensya! 💖</h1>
+        <p>Semoga di umur yang baru ini, kamu selalu diberikan kebahagiaan, kesehatan, dan semua impianmu terwujud.</p>
+        <p>Terima kasih sudah selalu ada. Hariku selalu lebih berwarna setiap ada kamu.</p>
+        
+        <!-- Tombol Interaktif -->
+        <button class="btn" onclick="tampilkanPesan()">Klik untuk Pesan Rahasia 💌</button>
+        
+        <!-- Pesan Rahasia (Tersembunyi di awal) -->
+        <div id="pesanKhusus" class="pesan-rahasia">
+            Selamat ulang tahun yang ke-19, Fairuz Ferta Rensya. Maaf ya kalau keadaanku sekarang lagi agak awur-awuran, dan maaf perayaannya harus menunggu sampai kita ketemu nanti. Terima kasih sudah selalu sabar dan mengerti. I love you more than anything. ❤️
+        </div>
+
+        <div class="signature">
+            Dari,<br>
+            Abi Manyu
+        </div>
+    </div>
+
+    <!-- Script JavaScript untuk Hujan Hati dan Interaksi Tombol -->
+    <script>
+        // Fungsi memunculkan pesan dan memutar lagu
+        function tampilkanPesan() {
+            document.getElementById('pesanKhusus').style.display = 'block';
+            document.getElementById('bgm').play();
+            // Menyembunyikan tombol setelah diklik
+            event.target.style.display = 'none'; 
+        }
+
+        // Fungsi membuat elemen hati berjatuhan
+        function buatHati() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            // Posisi muncul acak dari kiri ke kanan
+            heart.style.left = Math.random() * 100 + 'vw';
+            // Kecepatan jatuh acak
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            
+            // Hapus elemen hati setelah jatuh agar memori tidak penuh
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        
+        // Atur seberapa sering hati muncul (400 = 0.4 detik)
+        setInterval(buatHati, 400);
+    </script>
+
+</body>
+</html>
